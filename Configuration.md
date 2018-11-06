@@ -17,7 +17,7 @@ The following environment variables are supported:
 - `AWS_REGION`
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`
-- further aws S3 environment described at https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html
+- further aws S3 environment described at <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>
 
 
 ## `.app.toml` Application Configuration Files
@@ -88,7 +88,7 @@ The following files are checked in the order listed:
 
 
 S3 configuration parameters are the same then for the aws CLI tool.
-See https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html.
+See <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>.
 
 The `dest_file` parameter in the `[Build.Output.File.S3Upload]` sections and the
 `tag` parameter of `[Build.Output.DockerImage.RegistryUpload]` sections support
@@ -118,7 +118,7 @@ PostgreSQL roles:
 
 ## Securing your PostgreSQL server
 Access to your PostgreSQL server can be secured by:
-- Using a secure authentication method https://www.postgresql.org/docs/8.3/auth-methods.html
-- Using SSL connection encryption https://www.postgresql.org/docs/9.5/ssl-tcp.html
+- Using a secure authentication method <https://www.postgresql.org/docs/8.3/auth-methods.html>
+- Using SSL connection encryption <https://www.postgresql.org/docs/9.5/ssl-tcp.html>
 - Limiting access to specific IP-Ranges in your firewall
-- Using a VPN or SSH Tunnel to access your PostgreSQL database https://www.postgresql.org/docs/9.5/ssh-tunnels.html
+- Using a VPN or SSH Tunnel to access your PostgreSQL database <https://www.postgresql.org/docs/9.5/ssh-tunnels.html>
