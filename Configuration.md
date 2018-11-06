@@ -30,9 +30,7 @@ The following environment variables are supported:
 - `AWS_SECRET_ACCESS_KEY`
 - further aws S3 environment described at <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>
 
-
 ## `.app.toml` Application Configuration Files
-
 ### Build Inputs
 To enable baur to reliably detect if an application needs to be rebuild, it
 tracks all influencing factors as build inputs.
@@ -83,23 +81,11 @@ be set correctly or alternatively the `go_path` parameter in the config section
 must be set to the `GOPATH`. The `go_path` expects a path relative to the
 application directory.
 
-
 ### Build Outputs
 Build outputs are the results that are produced by a build. They can be
 described in the `[Build.Output]` section.
 Baur supports to upload build results to S3 and docker images to a remote docker
 repository.
-Authentication information for output repositories are either read from the
-environment variables `BAUR_DOCKER_USERNAME` and `BAUR_DOCKER_PASSWORD` or read
-from a Docker config file.
-The following files are checked in the order listed:
-- $DOCKER_CONFIG/config.json if DOCKER_CONFIG set in the environment,
-- $HOME/.docker/config.json
-- $HOME/.dockercfg
-
-
-S3 configuration parameters are the same then for the aws CLI tool.
-See <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>.
 
 The `dest_file` parameter in the `[Build.Output.File.S3Upload]` sections and the
 `tag` parameter of `[Build.Output.DockerImage.RegistryUpload]` sections support
@@ -113,6 +99,19 @@ The following variables are supported:
                  The `.baur.toml` file must be part of a git repository and the
                  `git` command must be in one of the directories in the `$PATH`
                  environment variable.
+
+#### Docker Images
+Authentication information for output repositories are either read from the
+environment variables `BAUR_DOCKER_USERNAME` and `BAUR_DOCKER_PASSWORD` or read
+from a Docker config file.
+The following files are checked in the order listed:
+- `$DOCKER_CONFIG/config.json` if the `$DOCKER_CONFIG` environment variable is set
+- `$HOME/.docker/config.json`
+- `$HOME/.dockercfg`
+
+#### S3
+S3 configuration parameters are the same then for the aws CLI tool.
+See <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>.
 
 ## PostgreSQL Database Setup
 ## Read-Only access for developers, Write Access from CI
