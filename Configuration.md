@@ -31,6 +31,11 @@ The following environment variables are supported:
 - further aws S3 environment described at <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>
 
 ## `.app.toml` Application Configuration Files
+`.app.toml` template configuration files can be created by running the command:
+```
+baur init app
+```
+
 ### Build Inputs
 To enable baur to reliably detect if an application needs to be rebuild, it
 tracks all influencing factors as build inputs.
