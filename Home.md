@@ -1,1 +1,2 @@
-Welcome to the baur wiki!
+# Content
+[Configuration](https://github.com/simplesurance/baur/wiki/Configuration)
