@@ -1,5 +1,10 @@
 # Configuration
 
+## Content
+* [ Environment Variables](#Environment-Variables)
+
+
+
 ## Environment Variables
 Baur supports to overwrite certain settings via environment variables.
 Environment variables always have the highest precedence and overwrite other
