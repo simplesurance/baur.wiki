@@ -128,7 +128,9 @@ PostgreSQL roles:
 
 ## Securing your PostgreSQL server
 Access to your PostgreSQL server can be secured by:
-- Using a secure authentication method <https://www.postgresql.org/docs/8.3/auth-methods.html>
+- Using a secure authentication method
+  <https://www.postgresql.org/docs/8.3/auth-methods.html>
 - Using SSL connection encryption <https://www.postgresql.org/docs/9.5/ssl-tcp.html>
 - Limiting access to specific IP-Ranges in your firewall
-- Using a VPN or SSH Tunnel to access your PostgreSQL database <https://www.postgresql.org/docs/9.5/ssh-tunnels.html>
+- Using a VPN or SSH Tunnel to access your PostgreSQL database
+  <https://www.postgresql.org/docs/9.5/ssh-tunnels.html>
