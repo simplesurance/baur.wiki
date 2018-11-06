@@ -36,6 +36,16 @@ The following environment variables are supported:
 baur init app
 ```
 
+###  Build command
+Specifies the command that is run in the application directory to produce the
+build outputs.
+It's advisable that the command is building the application in a container that
+is uniquely identified in a file and that this command is specified as build
+input.
+If something in the build environment changes the reference to the container
+changes in the tracked input files, therefore baur detects a change and builds
+the application.
+
 ### Build Inputs
 To enable baur to reliably detect if an application needs to be rebuild, it
 tracks all influencing factors as build inputs.

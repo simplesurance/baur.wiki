@@ -21,7 +21,7 @@ This can be source code files, Makefiles that are used to build
 the application, the docker image in that the application is build, the used
 compiler, etc.
 
-When the `build_command` is invoked the build inputs are transformed to build
+When the build command is invoked the build inputs are transformed to build
 outputs, that can be by e.g. compiling `.go` source code files.
 baur supports to upload build output files to S3 buckets and Docker images to
 Docker registries.
@@ -29,7 +29,7 @@ Docker registries.
 The specified Build Inputs must be complete to ensure that baur can detect than
 an application changed. If a Build Input is missing, baur won't rebuild the
 application when the missing Build Input changed.
-Build Outputs are the artifacts that your `build_command` produces, this can be
+Build Outputs are the artifacts that your build command produces, this can be
 files or a docker image.
 
 If multiple files are produced it's recommended to combine to a single file by
