@@ -1,2 +1,3 @@
 Welcome to the baur wiki!
-![](/media/graphana-dashboard.png)
+
+![](media/graphana-dashboard.png)
