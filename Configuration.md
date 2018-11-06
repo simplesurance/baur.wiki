@@ -2,7 +2,7 @@
 
 ## Table of Content
 * [Environment Variables](#Environment-Variables)
-* [app.toml](#apptoml-application-configuration-files)
+* [app.toml Application Configuration Files](#apptoml-application-configuration-files)
   * [Build Inputs](#Build-Inputs)
   * [Build Outputs](#Build-Outputs)
 * [PostgreSQL Database Setup](#postgresql-database-setup)
