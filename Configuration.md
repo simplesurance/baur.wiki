@@ -104,7 +104,7 @@ The following variables are supported:
                  environment variable.
 
 ## PostgreSQL Database Setup
-## Roles
+## Read-Only access for developers, Write Access from CI
 Allow your developers to use baur to get information about past builds but
 only allow to records new build records from your CI environment, create 2
 PostgreSQL roles:
@@ -116,6 +116,7 @@ PostgreSQL roles:
   query information from the database, the URL with authentication data could be
   set in your `.baur.toml` file
 
+## Securing your PostgreSQL server
 Access to your PostgreSQL server can be secured by:
 - Using a secure authentication method https://www.postgresql.org/docs/8.3/auth-methods.html
 - Using SSL connection encryption https://www.postgresql.org/docs/9.5/ssl-tcp.html
