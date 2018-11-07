@@ -5,7 +5,7 @@
 * [app.toml Application Configuration Files](#apptoml-application-configuration-files)
   * [Build Inputs](#Build-Inputs)
   * [Build Outputs](#Build-Outputs)
-* [PostgreSQL Database Setup](#postgresql-database-setup)
+* [Production Setup](#production-setup)
 
 
 ***
@@ -128,8 +128,9 @@ The following files are checked in the order listed:
 S3 configuration parameters are the same then for the aws CLI tool.
 See <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>.
 
-## PostgreSQL Database Setup
-## Read-Only access for developers, Write Access from CI
+## Production Setup
+### PostgreSQL
+### Read-Only access for developers, Write Access from CI
 Allow your developers to use baur to get information about past builds but
 only allow to records new build records from your CI environment, create 2
 PostgreSQL roles:
@@ -141,7 +142,7 @@ PostgreSQL roles:
   query information from the database, the URL with authentication data could be
   set in your `.baur.toml` file
 
-## Securing your PostgreSQL server
+### Securing your PostgreSQL server
 Access to your PostgreSQL server can be secured by:
 - Using a secure authentication method
   <https://www.postgresql.org/docs/8.3/auth-methods.html>
