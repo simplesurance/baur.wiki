@@ -23,8 +23,8 @@ compiler, etc.
 
 When the build command is invoked the build inputs are transformed to build
 outputs, that can be by e.g. compiling `.go` source code files.
-baur supports to upload build output files to S3 buckets and Docker images to
-Docker registries.
+baur supports to upload build output files to S3 buckets or copy them to a local
+directory. Docker image build outputs can be uploaded to Docker registries.
 
 The specified Build Inputs must be complete to ensure that baur can detect than
 an application changed. If a Build Input is missing, baur won't rebuild the
@@ -32,8 +32,6 @@ application when the missing Build Input changed.
 Build Outputs are the artifacts that your build command produces, this can be
 files or a docker image.
 
-If multiple files are produced it's recommended to combine to a single file by
-e.g. creating a tar archive or using [Pex](https://github.com/pantsbuild/pex).
 When baur builds an application and uploads their build outputs (`baur build
 --upload`), it records the build with the total input digest of the inputs and
 the uploaded outputs in it's database.
@@ -53,4 +51,3 @@ Howto](https://wiki.debian.org/ReproducibleBuilds/Howto).
 
 Docker container are never reproducible, their digest always different on a
 rebuild because already the timestamps of the files in the image change.
-

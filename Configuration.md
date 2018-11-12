@@ -5,6 +5,7 @@
   * [Build Inputs](#Build-Inputs)
   * [Build Outputs](#Build-Outputs)
 * [Production Setup](#production-setup)
+  * [PostgreSQL](#PostgreSQL)
 
 
 ***
@@ -98,23 +99,24 @@ application directory.
 ### Build Outputs
 Build outputs are the results that are produced by a build. They can be
 described in the `[Build.Output]` section.
-Baur supports to upload build results to S3 and docker images to a remote docker
-repository.
+Baur supports to upload build outputs to S3, copy them to a local directory and
+docker images to a docker repository.
 
-The `dest_file` parameter in the `[Build.Output.File.S3Upload]` sections and the
-`tag` parameter of `[Build.Output.DockerImage.RegistryUpload]` sections support
-variables in their values.
+#### Variables
+The parameters that identify the destination of the uploaded build outputs
+support variables in their values.
 The variables are replaced by baur during runtime.
+The parameters:
+- `dest_file` in the `[Build.Output.File.S3Upload]` sections,
+- `tag` in the `[Build.Output.DockerImage.RegistryUpload]` sections,
+- `path` in the `[Build.Output.File.FileCopy]` sections,
 
-The following variables are supported:
-- `$APPNAME` - is replaced with the name of the application
-- `$UUID` - is replaced with a generated UUID
-- `$GITCOMMIT` - is replaced with the current Git commit ID.
-                 The `.baur.toml` file must be part of a git repository and the
-                 `git` command must be in one of the directories in the `$PATH`
-                 environment variable.
+support the following variables:
+- `$APPNAME` - name of the application
+- `$UUID` - a generated UUID
+- `$GITCOMMIT` - the current Git commit ID in the repository
 
-#### Docker Images
+#### Docker Registry Uploads
 Authentication information for output repositories are either read from the
 environment variables `BAUR_DOCKER_USERNAME` and `BAUR_DOCKER_PASSWORD` or read
 from a Docker config file.
