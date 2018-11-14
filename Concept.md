@@ -32,9 +32,9 @@ application when the missing Build Input changed.
 Build Outputs are the artifacts that your build command produces, this can be
 files or a docker image.
 
-When baur builds an application and uploads their build outputs (`baur build
---upload`), it records the build with the total input digest of the inputs and
-the uploaded outputs in it's database.
+When baur builds an application and uploads their build outputs (`baur build`),
+it records the build with the total input digest of the inputs and the uploaded
+outputs in it's database.
 
 When the next time a baur build is triggered, baur looks up in the database if a
 build for the application with the same total input digest already exist.  If it

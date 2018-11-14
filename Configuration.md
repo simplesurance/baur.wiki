@@ -58,8 +58,10 @@ Things that can change the output of an build can be e.g.:
 It's important that the list of build inputs and outputs is complete. Otherwise
 it happens that baur won't rebuild an application despite it changed.
 
-Build Inputs must be configured per application in the `app.toml` file with the
-following directives
+#### Variables
+The `$ROOT` variable is supported by the paths parameter in the Build Inputs
+section.
+`$ROOT` is replaced during runtime by baur with the path to the repository root.
 
 #### `[Build.Input.GitFiles]`
 It's the preferred way to specify input files:
