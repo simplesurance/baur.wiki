@@ -12,7 +12,6 @@ Applications that are managed via baur contain a
 [`.app.toml`](https://github.com/simplesurance/baur/wiki/Configuration#apptoml-application-configuration-files)
 file.
 The configuration file specifies the build inputs of the application, how the
-
 build inputs are converted to build outputs, which build outputs are produced
 and where they are uploaded to.
 
@@ -51,3 +50,12 @@ Howto](https://wiki.debian.org/ReproducibleBuilds/Howto).
 
 Docker container are never reproducible, their digest always different on a
 rebuild because already the timestamps of the files in the image change.
+
+
+## Build Status
+The following build statuses are used to describe if an application needs to be
+rebuild:
+- `Exist` A build with the same input files exist
+- `Outstanding` No build with the same input file exist, build is necessary
+- `Inputs Undefined` Build Inputs are undefined in the application config
+
