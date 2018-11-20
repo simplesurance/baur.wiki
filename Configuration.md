@@ -85,6 +85,7 @@ build application in docker containers via a build script, reference the image
 by it's digest in the script and add the build-script as build input.
 
 #### `[Build.Input.GolangSources]`
+The `go` binary must be installed on the system and in `$PATH`.
 Allows to add Golang applications as inputs.
 The `paths` parameters take a list of paths to directories relative to the
 application directory.
