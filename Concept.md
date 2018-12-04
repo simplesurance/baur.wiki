@@ -56,6 +56,5 @@ rebuild because already the timestamps of the files in the image change.
 The following build statuses are used to describe if an application needs to be
 rebuild:
 - `Exist` A build with the same input files exist
-- `Outstanding` No build with the same input file exist, build is necessary
+- `Pending` No build with the same input file exist, build is necessary
 - `Inputs Undefined` Build Inputs are undefined in the application config
-
