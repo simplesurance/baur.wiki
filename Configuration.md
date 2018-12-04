@@ -129,8 +129,13 @@ The following files are checked in the order listed:
 - `$HOME/.dockercfg`
 
 #### S3
-S3 configuration parameters are the same then for the aws CLI tool.
-See <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>.
+S3 credentials can be configured either via environment variables or the
+`~/.aws/credentials` file, see <https://docs.aws.amazon.com/cli/latest/userguide/cli-config-files.html>.
+To enable reading the region from the ~`~/.aws/config` file the environment
+variable `AWS_SDK_LOAD_CONFIG` must be set to `1`.
+
+A list of supported environment variables can be found at:
+see <https://docs.aws.amazon.com/cli/latest/userguide/cli-environment.html>.
 
 ## Production Setup
 ### PostgreSQL
