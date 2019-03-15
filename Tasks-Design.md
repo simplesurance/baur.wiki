@@ -25,6 +25,8 @@ This raises the following issues:
 - all steps must be rerun if a build failed,
 - baur can not be used to track tasks that do not build + upload an artifact,
   like running tests and checks for Go-Libraries.
+- tests are not run in CI if only testfiles changed and they are not part of the
+  build inputs
 
 ## Solution
 
@@ -51,9 +53,10 @@ Reusable sections can be specified in:
 
 - the `.app.toml` file, this makes the sections only visible for the
   application or
-- in files called `???.toml` (TODO). These files can be located either in the
-  application directory or in any of it's parent directories up to the repository
-  root.
+- in `*.toml` files in directories called `.baur_includes/`. These
+- directories can be located either in the
+  application directory or in any of it's parent directories up to the
+  repository root.
 
 IDs for Input, Output and Task sections are unique per section.
 If multiple Input sections with the same name are defined an error is generated.
@@ -65,19 +68,32 @@ Reusable Inputs can be specified in the following way:
 
 ```toml
 [[Input]]
-  include_id = "input.godefault" # identifies input section
+  id = "input.gobuild_default" # identifies input section
 
   # [[Input]] can contain the same member then previously  [Build.Input]
   [Input.GolangSources]
-      paths = ["."]
-      environment = ["GOPATH=$ROOT/../../"]
+    paths = ["."]
+    environment = ["GOPATH=$ROOT/../../"]
 
   [Input.GitFiles]
     paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
              "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
 
 [[Input]]
-  include_id = "input.php_sources" # identifies input section
+  id = "input.gotest_default" # identifies input section
+
+  # [[Input]] can contain the same member then previously  [Build.Input]
+  [Input.GolangSources]
+    paths = ["."]
+    testfiles_only = true
+    environment = ["GOPATH=$ROOT/../../"]
+
+  [Input.GitFiles]
+    paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
+             "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
+
+[[Input]]
+  id = "input.php_sources" # identifies input section
 
   [Input.GitFiles]
     paths = ["*.php"]
@@ -89,13 +105,14 @@ Analogous reusable output sections are declared in the following format:
 
 ```toml
 [[Output]]
-  include_id = "go_def_output"
+  id = "go_def_output"
 
   [Output.File]
-      path = "dist/$APPNAME.tar.xz"
-      [Output.File.S3Upload]
-        bucket = "sisu-resources/binaries/sisu"
-        dest_file = "$APPNAME-$GITCOMMIT.tar.xz"
+    path = "dist/$APPNAME.tar.xz"
+
+    [Output.File.S3Upload]
+      bucket = "sisu-resources/binaries/sisu"
+      dest_file = "$APPNAME-$GITCOMMIT.tar.xz"
 ```
 
 ##### Tasks
@@ -105,7 +122,7 @@ Reusable tasks are defined in the following format:
 ```toml
 [Tasks]
   [[Task]]
-    include_id = "build.goapp"
+    id = "build.goapp"
     name = "build"
     command = "./build ci_build"
     inputs = ["account_sources"] # includes the previous defines account_sources
@@ -138,12 +155,12 @@ name = "account-service"
   [[Task]]
     name = "check"
     command = "./build check"
-    inputs = ["input.go_default"]
+    inputs = ["input.gobuild_default"]
 
   [[Task]]
     name = "unit_test"
     command = "./build docker_test_unit"
-    inputs = ["input.go_default"]
+    inputs = ["input.gotest_default"]
 ```
 
 ##### Build Inputs
@@ -186,9 +203,12 @@ flags:
 --abs-path
 --status
 --task
---fields <FIELD>[,<FIELD>]... FIELDS is one of  app, appdir, record-id,
+--fields <FIELD>[,<FIELD>]... FIELDS is one of  app, appdir, id,
                                                 status, record-git-commit
 ```
+
+`id` is the database record id for the task, this might be confusing, same name
+then for include ids. (TODO)
 
 ### Outstanding
 
