@@ -1,0 +1,197 @@
+# Tasks Design
+
+This document is under construction.
+
+## Problem Description
+
+In a CI environment multiple tasks for an application are often run:
+
+- Checks,
+- Unit-Tests,
+- Integration Tests,
+- Build,
+- etc
+
+baur only supports to record build steps if they produce and upload an
+artifact. It's not possible to record a state for other tasks like tests or
+checks for a source version.
+
+Ensuring that checks, tests, etc are only run if they haven't run before for
+an application version is only possible by running `baur build`
+as last step only if all previous steps were successful.
+This raises the following issues:
+
+- build can not be run in parallel with other steps,
+- all steps must be rerun if a build failed,
+- baur can not be used to track tasks that do not build + upload an artifact,
+  like running tests and checks for Go-Libraries.
+
+## Solution
+
+Allow to freely define tasks.
+A task definition consists of:
+
+- a command to run (REQUIRED),
+- input file specification,
+- output file specification (OPTIONAL)
+
+baur records the results of the tasks for the source hash of the application
+in the database an provides commands to query the results.
+This would allow in a CI environment to e.g. query if a task called `unit_tests`
+already run successfully for the current source version.
+
+### Config Format
+
+#### Reusability
+
+To prevent that the same inputs, outputs and tasks definitions have to be
+maintained for multiple applications, those sections should be reusable.
+
+Reusable sections can be specified in:
+
+- the `.app.toml` file, this makes the sections only visible for the
+  application or
+- in files called `???.toml` (TODO). These files can be located either in the
+  application directory or in any of it's parent directories up to the repository
+  root.
+
+IDs for Input, Output and Task sections are unique per section.
+If multiple Input sections with the same name are defined an error is generated.
+Using the same name for an Input and an Output section is allowed though.
+
+##### Inputs
+
+Reusable Inputs can be specified in the following way:
+
+```toml
+[[Input]]
+  include_id = "input.godefault" # identifies input section
+
+  # [[Input]] can contain the same member then previously  [Build.Input]
+  [Input.GolangSources]
+      paths = ["."]
+      environment = ["GOPATH=$ROOT/../../"]
+
+  [Input.GitFiles]
+    paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
+             "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
+
+[[Input]]
+  include_id = "input.php_sources" # identifies input section
+
+  [Input.GitFiles]
+    paths = ["*.php"]
+```
+
+##### Outputs
+
+Analogous reusable output sections are declared in the following format:
+
+```toml
+[[Output]]
+  include_id = "go_def_output"
+
+  [Output.File]
+      path = "dist/$APPNAME.tar.xz"
+      [Output.File.S3Upload]
+        bucket = "sisu-resources/binaries/sisu"
+        dest_file = "$APPNAME-$GITCOMMIT.tar.xz"
+```
+
+##### Tasks
+
+Reusable tasks are defined in the following format:
+
+```toml
+[Tasks]
+  [[Task]]
+    include_id = "build.goapp"
+    name = "build"
+    command = "./build ci_build"
+    inputs = ["account_sources"] # includes the previous defines account_sources
+                                 # input section
+    outputs = ["go_def_output"]
+
+  # additional inputs and outputs can be added as [[Task.Input]] or
+  # [[Task.Output]] sections
+  [[Task.Input]]
+    [[Task.Input.GitFiles]]
+      paths = ["misc/"]
+```
+
+A task is included in an `.app.toml` file by refereeing it via it's `id` value.
+When a task is run via the baur CLI it is called by it's `name` value. `name` is
+also used to identify it in the task records.
+That allows to have e.g. different shared build apps by programming language but
+running them via the same command.
+
+##### `.app.toml`
+
+An exemplary `.app.toml` looks like:
+
+```toml
+name = "account-service"
+
+[Tasks]
+  tasks = ["build.goapp"]
+
+  [[Task]]
+    name = "check"
+    command = "./build check"
+    inputs = ["input.go_default"]
+
+  [[Task]]
+    name = "unit_test"
+    command = "./build docker_test_unit"
+    inputs = ["input.go_default"]
+```
+
+##### Build Inputs
+
+baur should automatically add all files that contained information for the tasks
+that are run as build input.
+This are the `.app.toml` and all included files.
+
+### Commandline Interface
+
+#### `baur run`
+
+Replaces `baur build`
+
+```
+baur run [--force] [--skip-upload] [--tasks <TASK-NAME>[,<TASK-NAME>]...] [<PATH>|<APP-NAME>]...
+```
+
+If no task names are specified, all outstanding tasks are run.
+
+#### `baur ls tasks`
+
+Replaces `baur ls builds`
+
+```
+baur ls tasks [--filter <FIELDNAME> <SPEC>] [--after <datetime>]
+              [--before <datetime>] [--sort <FIELD>-<ORDER>] <APP-NAME>|all
+```
+
+If no `TASK-NAME` is specified, all tasks for the app are run.
+
+### `baur status`
+
+Replaces `baur ls apps`
+
+```
+baur status [<APP-NAME>|<PATH>]... [flags]
+
+flags:
+--abs-path
+--status
+--task
+--fields <FIELD>[,<FIELD>]... FIELDS is one of  app, appdir, record-id,
+                                                status, record-git-commit
+```
+
+### Outstanding
+
+1. Should we allow to also failed tasks in the database with a status? Or only
+   record successful tasks?
+2. Should we record the output of a task run in the database?
