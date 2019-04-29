@@ -176,34 +176,46 @@ This are the `.app.toml` and all included files.
 Replaces `baur build`
 
 ```
-baur run [--force] [--skip-upload] [--tasks <TASK-NAME>[,<TASK-NAME>]...] [<PATH>|<APP-NAME>]...
+baur run [--force] [--skip-upload] [([<APP>].<TASK>)|(<APP>[.<TASK>])]
 ```
 
-If no `TASK-NAME` is specified, all tasks for the app are run.
+If no `TASK` is specified, all tasks for the app are run.
+If no `APP` is specified, all apps that have a task with the provided name are
+run.
+By default only outstanding tasks are run.
 
-#### `baur ls records`
+#### `baur ls tasks`
 
 Replaces `baur ls builds`
 
 ```
 baur ls records [--filter <FIELDNAME> <SPEC>] [--after <datetime>]
-                [--before <datetime>] [--sort <FIELD>-<ORDER>] <APP-NAME>|all
+                [--before <datetime>] [--sort <FIELD>-<ORDER>] <APP>|all
 ```
 
-#### `baur ls apps`
-Is changed to show only static informations about applications:
+### `baur show`
+
 ```
-baur ls apps [--abs-path] [--csv] --fields FIELD[,FIELD...]
+baur show <APP<|<APP>.<TASK>|TASK-ID
+```
+
+Task-ID is the database record-id of a task.
+
+#### `baur ls apps`
+
+Is changed to show only static informations about applications:
+
+```
+baur ls apps [--abs-path] [--csv] --fields FIELD[,FIELD...] [<APP>]...
 
 fields:
 - app, path
 ```
 
-
 ### `baur status`
 
 ```
-baur status [<APP-NAME>|<PATH>]... [flags]
+baur status [flag]... [([<APP>].<TASK>)|(<APP>[.<TASK>])]...
 
 flags:
 --abs-path
