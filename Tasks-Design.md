@@ -53,10 +53,8 @@ Reusable sections can be specified in:
 
 - the `.app.toml` file, this makes the sections only visible for the
   application or
-- in `*.toml` files in directories called `.baur_includes/`. These
-- directories can be located either in the
-  application directory or in any of it's parent directories up to the
-  repository root.
+- in `*.toml` files in include directories. The paths of the include directories
+  can be specified in a setting called `include_dirs` in the `.baur.toml` file.
 
 IDs for Input, Output and Task sections are unique per section.
 If multiple Input sections with the same name are defined an error is generated.
@@ -67,36 +65,37 @@ Using the same name for an Input and an Output section is allowed though.
 Reusable Inputs can be specified in the following way:
 
 ```toml
-[[Input]]
-  id = "input.gobuild_default" # identifies input section
+[Includes]
+  [[Input]]
+    id = "input.gobuild_default" # identifies input section
 
-  # [[Input]] can contain the same member then previously  [Build.Input]
-  [Input.GolangSources]
-    paths = ["."]
-    environment = ["GOPATH=$ROOT/../../"]
+    # [[Input]] can contain the same member then previously  [Build.Input]
+    [Input.GolangSources]
+      paths = ["."]
+      environment = ["GOPATH=$ROOT/../../"]
 
-  [Input.GitFiles]
-    paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
-             "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
+    [Input.GitFiles]
+      paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
+               "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
 
-[[Input]]
-  id = "input.gotest_default" # identifies input section
+  [[Input]]
+    id = "input.gotest_default" # identifies input section
 
-  # [[Input]] can contain the same member then previously  [Build.Input]
-  [Input.GolangSources]
-    paths = ["."]
-    testfiles_only = true
-    environment = ["GOPATH=$ROOT/../../"]
+    # [[Input]] can contain the same member then previously  [Build.Input]
+    [Input.GolangSources]
+      paths = ["."]
+      testfiles_only = true
+      environment = ["GOPATH=$ROOT/../../"]
 
-  [Input.GitFiles]
-    paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
-             "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
+    [Input.GitFiles]
+      paths = ["store/postgres/migrations/", "$ROOT/bashbuild/main.inc",
+               "$ROOT/bashbuild/inc/go", "$ROOT/bashbuild/inc/*.inc"]
 
-[[Input]]
-  id = "input.php_sources" # identifies input section
+  [[Input]]
+    id = "input.php_sources" # identifies input section
 
-  [Input.GitFiles]
-    paths = ["*.php"]
+    [Input.GitFiles]
+      paths = ["*.php"]
 ```
 
 ##### Outputs
@@ -104,15 +103,16 @@ Reusable Inputs can be specified in the following way:
 Analogous reusable output sections are declared in the following format:
 
 ```toml
-[[Output]]
-  id = "go_def_output"
+[Includes]
+  [[Output]]
+    id = "go_def_output"
 
-  [Output.File]
-    path = "dist/$APPNAME.tar.xz"
+    [Output.File]
+      path = "dist/$APPNAME.tar.xz"
 
-    [Output.File.S3Upload]
-      bucket = "sisu-resources/binaries/sisu"
-      dest_file = "$APPNAME-$GITCOMMIT.tar.xz"
+      [Output.File.S3Upload]
+        bucket = "sisu-resources/binaries/sisu"
+        dest_file = "$APPNAME-$GITCOMMIT.tar.xz"
 ```
 
 ##### Tasks
@@ -120,7 +120,7 @@ Analogous reusable output sections are declared in the following format:
 Reusable tasks are defined in the following format:
 
 ```toml
-[Tasks]
+[Includes]
   [[Task]]
     id = "build.goapp"
     name = "build"
@@ -165,8 +165,8 @@ name = "account-service"
 
 ##### Build Inputs
 
-baur should automatically add all files that contained information for the tasks
-that are run as build input.
+baur adds automatically all files that contain information for the task
+as it's input.
 This are the `.app.toml` and all included files.
 
 ### Commandline Interface
@@ -179,22 +179,28 @@ Replaces `baur build`
 baur run [--force] [--skip-upload] [--tasks <TASK-NAME>[,<TASK-NAME>]...] [<PATH>|<APP-NAME>]...
 ```
 
-If no task names are specified, all outstanding tasks are run.
+If no `TASK-NAME` is specified, all tasks for the app are run.
 
-#### `baur ls tasks`
+#### `baur ls records`
 
 Replaces `baur ls builds`
 
 ```
-baur ls tasks [--filter <FIELDNAME> <SPEC>] [--after <datetime>]
-              [--before <datetime>] [--sort <FIELD>-<ORDER>] <APP-NAME>|all
+baur ls records [--filter <FIELDNAME> <SPEC>] [--after <datetime>]
+                [--before <datetime>] [--sort <FIELD>-<ORDER>] <APP-NAME>|all
 ```
 
-If no `TASK-NAME` is specified, all tasks for the app are run.
+#### `baur ls apps`
+Is changed to show only static informations about applications:
+```
+baur ls apps [--abs-path] [--csv] --fields FIELD[,FIELD...]
+
+fields:
+- app, path
+```
+
 
 ### `baur status`
-
-Replaces `baur ls apps`
 
 ```
 baur status [<APP-NAME>|<PATH>]... [flags]
@@ -203,7 +209,7 @@ flags:
 --abs-path
 --status
 --task
---fields <FIELD>[,<FIELD>]... FIELDS is one of  app, appdir, id,
+--fields <FIELD>[,<FIELD>]... FIELDS is one of  app, path, id,
                                                 status, record-git-commit
 ```
 
@@ -212,6 +218,5 @@ then for include ids. (TODO)
 
 ### Outstanding
 
-1. Should we allow to also failed tasks in the database with a status? Or only
+1. Should we allow to record failed tasks in the database with a status? Or only
    record successful tasks?
-2. Should we record the output of a task run in the database?
