@@ -232,4 +232,6 @@ then for include ids. (TODO)
 
 ## Database Layout
 
-![](diagrams/diagrams/baur1.0-db.png)
+![](../diagrams/baur1.0-db.png)
+[pgmodeler source file](../diagrams/baur1.0-db.dbm)
+
