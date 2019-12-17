@@ -34,7 +34,7 @@ Allow to freely define tasks.
 A task definition consists of:
 
 - a command to run (REQUIRED),
-- input file specification,
+- input file specification (REQUIRED),
 - output file specification (OPTIONAL)
 
 baur records the results of the tasks for the source hash of the application
@@ -125,9 +125,7 @@ Reusable tasks are defined in the following format:
     id = "build.goapp"
     name = "build"
     command = "./build ci_build"
-    inputs = ["account_sources"] # includes the previous defines account_sources
-                                 # input section
-    outputs = ["go_def_output"]
+    includes = ["account_sources", "go_def_output"]
 
   # additional inputs and outputs can be added as [[Task.Input]] or
   # [[Task.Output]] sections
@@ -149,18 +147,18 @@ An exemplary `.app.toml` looks like:
 ```toml
 name = "account-service"
 
-[Tasks]
+[[Tasks]]
   tasks = ["build.goapp"]
 
-  [[Task]]
+  [[Tasks.Task]]
     name = "check"
     command = "./build check"
-    inputs = ["input.gobuild_default"]
+    includes = ["input.gobuild_default"]
 
-  [[Task]]
+  [[Tasks.Task]]
     name = "unit_test"
     command = "./build docker_test_unit"
-    inputs = ["input.gotest_default"]
+    includes = ["input.gotest_default"]
 ```
 
 ##### Build Inputs
@@ -175,7 +173,7 @@ This are the `.app.toml` and all included files.
 
 Replaces `baur build`
 
-```
+```sh
 baur run [--force] [--skip-upload] [([<APP>].<TASK>)|(<APP>[.<TASK>])]
 ```
 
@@ -186,16 +184,20 @@ By default only outstanding tasks are run.
 
 #### `baur ls tasks`
 
+Replaces `baur ls apps`
+
+### baur ls records
+
 Replaces `baur ls builds`
 
-```
+```sh
 baur ls records [--filter <FIELDNAME> <SPEC>] [--after <datetime>]
                 [--before <datetime>] [--sort <FIELD>-<ORDER>] <APP>|all
 ```
 
 ### `baur show`
 
-```
+```sh
 baur show <APP<|<APP>.<TASK>|TASK-ID
 ```
 
@@ -205,7 +207,7 @@ Task-ID is the database record-id of a task.
 
 Is changed to show only static informations about applications:
 
-```
+```sh
 baur ls apps [--abs-path] [--csv] --fields FIELD[,FIELD...] [<APP>]...
 
 fields:
@@ -214,7 +216,7 @@ fields:
 
 ### `baur status`
 
-```
+```sh
 baur status [flag]... [([<APP>].<TASK>)|(<APP>[.<TASK>])]...
 
 flags:
@@ -228,7 +230,6 @@ flags:
 `id` is the database record id for the task, this might be confusing, same name
 then for include ids. (TODO)
 
-### Outstanding
+## Database Layout
 
-1. Should we allow to record failed tasks in the database with a status? Or only
-   record successful tasks?
+![](diagrams/diagrams/baur1.0-db.png)
