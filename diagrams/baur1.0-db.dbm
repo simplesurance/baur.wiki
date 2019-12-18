@@ -3,7 +3,7 @@
 CAUTION: Do not modify this file unless you know what you are doing.
          Unexpected results may occur if the code is changed deliberately.
 -->
-<dbmodel pgmodeler-ver="0.9.2-beta2" last-position="342,0" last-zoom="1" max-obj-count="13"
+<dbmodel pgmodeler-ver="0.9.2-beta2" last-position="0,0" last-zoom="1" max-obj-count="14"
 	 default-schema="public" default-owner="postgres">
 <database name="baur" encoding="UTF8" lc-collate="en_US.utf8" lc-ctype="en_US.utf8" is-template="false" allow-conns="true">
 	<role name="postgres"/>
@@ -21,7 +21,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="application" layer="0" collapse-mode="2" max-obj-count="2">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="40" y="340"/>
+	<position x="40" y="360"/>
 	<column name="id" not-null="true" sequence="public.application_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -44,7 +44,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="vcs" layer="0" collapse-mode="2" max-obj-count="3">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="860" y="60"/>
+	<position x="1320" y="20"/>
 	<column name="id" not-null="true" sequence="public.vcs_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -75,7 +75,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="output" layer="0" collapse-mode="2" max-obj-count="6">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="1600" y="340"/>
+	<position x="1600" y="360"/>
 	<column name="id" not-null="true" sequence="public.output_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -117,7 +117,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="upload" layer="0" collapse-mode="2" max-obj-count="7">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="1540" y="660"/>
+	<position x="1580" y="660"/>
 	<column name="id" not-null="true" sequence="public.upload_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -149,7 +149,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="input" layer="0" collapse-mode="2" max-obj-count="3">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="1200" y="900"/>
+	<position x="1200" y="780"/>
 	<column name="id" not-null="true" sequence="public.input_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -167,18 +167,18 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="task_run_input" layer="0" collapse-mode="2" max-obj-count="3">
+<table name="task_run_input" layer="0" collapse-mode="2" max-obj-count="2">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="780" y="900"/>
-	<column name="inputs_id" not-null="true">
-		<type name="integer" length="0"/>
+	<position x="800" y="820"/>
+	<column name="total_digest" not-null="true">
+		<type name="text" length="0"/>
 	</column>
 	<column name="input_id" not-null="true">
 		<type name="integer" length="0"/>
 	</column>
 	<constraint name="input_id_task_run_id_uniq" type="uq-constr" table="public.task_run_input">
-		<columns names="inputs_id,input_id" ref-type="src-columns"/>
+		<columns names="total_digest,input_id" ref-type="src-columns"/>
 	</constraint>
 </table>
 
@@ -190,7 +190,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="task" layer="0" collapse-mode="2" max-obj-count="3">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="400" y="320"/>
+	<position x="400" y="340"/>
 	<column name="id" not-null="true" sequence="public.task_id">
 		<type name="integer" length="0"/>
 	</column>
@@ -208,10 +208,10 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	</constraint>
 </table>
 
-<table name="task_run" layer="0" collapse-mode="2" max-obj-count="8">
+<table name="task_run" layer="0" collapse-mode="2" max-obj-count="9">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="780" y="280"/>
+	<position x="780" y="300"/>
 	<column name="id" not-null="true" sequence="public.task_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -233,6 +233,9 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<column name="result" not-null="true">
 		<type name="text" length="0"/>
 	</column>
+	<column name="total_digest" not-null="true">
+		<type name="text" length="0"/>
+	</column>
 	<constraint name="task_execution_pk" type="pk-constr" table="public.task_run">
 		<columns names="id" ref-type="src-columns"/>
 	</constraint>
@@ -244,7 +247,7 @@ CAUTION: Do not modify this file unless you know what you are doing.
 <table name="task_output" layer="0" collapse-mode="2" max-obj-count="4">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="1240" y="340"/>
+	<position x="1240" y="360"/>
 	<column name="id" not-null="true" sequence="public.task_output_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -267,30 +270,15 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<role name="postgres"/>
 </sequence>
 
-<table name="inputs" layer="0" collapse-mode="2" max-obj-count="2">
-	<schema name="public"/>
-	<role name="postgres"/>
-	<position x="840" y="660"/>
-	<column name="id" not-null="true" sequence="public.inputs_seq">
-		<type name="integer" length="0"/>
-	</column>
-	<column name="total_digest" not-null="true">
-		<type name="text" length="0"/>
-	</column>
-	<constraint name="inputs_pk" type="pk-constr" table="public.inputs">
-		<columns names="id" ref-type="src-columns"/>
-	</constraint>
-</table>
-
 <sequence name="release_id_seq" cycle="false" start="1" increment="1" min-value="0" max-value="2147483647" cache="1">
 	<schema name="public"/>
 	<role name="postgres"/>
 </sequence>
 
-<table name="release" layer="0" collapse-mode="2" max-obj-count="4">
+<table name="release" layer="0" collapse-mode="2" max-obj-count="6">
 	<schema name="public"/>
 	<role name="postgres"/>
-	<position x="20" y="580"/>
+	<position x="840" y="20"/>
 	<column name="id" not-null="true" sequence="public.release_id_seq">
 		<type name="integer" length="0"/>
 	</column>
@@ -300,7 +288,10 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<column name="created_at" not-null="true">
 		<type name="timestamp with time zone" length="0" with-timezone="true"/>
 	</column>
-	<column name="application_id">
+	<column name="task_run_id">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="vcs_id">
 		<type name="integer" length="0"/>
 	</column>
 	<constraint name="release_pk" type="pk-constr" table="public.release">
@@ -310,6 +301,45 @@ CAUTION: Do not modify this file unless you know what you are doing.
 		<columns names="name" ref-type="src-columns"/>
 	</constraint>
 </table>
+
+<table name="meta" layer="0" collapse-mode="2" max-obj-count="1">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="80" y="160"/>
+	<column name="schema_version" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+</table>
+
+<table name="release_task_run" layer="0" collapse-mode="2" max-obj-count="2">
+	<schema name="public"/>
+	<role name="postgres"/>
+	<position x="420" y="40"/>
+	<column name="release_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+	<column name="task_run_id" not-null="true">
+		<type name="integer" length="0"/>
+	</column>
+</table>
+
+<constraint name="output_id_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.output" table="public.upload">
+	<columns names="output_id" ref-type="src-columns"/>
+	<columns names="id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="input_id_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="NO ACTION" ref-table="public.input" table="public.task_run_input">
+	<columns names="input_id" ref-type="src-columns"/>
+	<columns names="id" ref-type="dst-columns"/>
+</constraint>
+
+<constraint name="application_id_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.application" table="public.task">
+	<columns names="application_id" ref-type="src-columns"/>
+	<columns names="id" ref-type="dst-columns"/>
+</constraint>
 
 <constraint name="task_id_fk" type="fk-constr" comparison-type="MATCH FULL"
 	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.task" table="public.task_run">
@@ -323,10 +353,10 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<columns names="id" ref-type="dst-columns"/>
 </constraint>
 
-<constraint name="inputs_id_fk" type="fk-constr" comparison-type="MATCH FULL"
-	 upd-action="NO ACTION" del-action="NO ACTION" ref-table="public.inputs" table="public.task_run">
-	<columns names="id" ref-type="src-columns"/>
-	<columns names="id" ref-type="dst-columns"/>
+<constraint name="total_digest_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.task_run_input" table="public.task_run">
+	<columns names="total_digest" ref-type="src-columns"/>
+	<columns names="total_digest" ref-type="dst-columns"/>
 </constraint>
 
 <constraint name="task_run_id_fk" type="fk-constr" comparison-type="MATCH FULL"
@@ -341,33 +371,21 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	<columns names="id" ref-type="dst-columns"/>
 </constraint>
 
-<constraint name="output_id_fk" type="fk-constr" comparison-type="MATCH FULL"
-	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.output" table="public.upload">
-	<columns names="output_id" ref-type="src-columns"/>
+<constraint name="vcs_id_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.vcs" table="public.release">
+	<columns names="vcs_id" ref-type="src-columns"/>
 	<columns names="id" ref-type="dst-columns"/>
 </constraint>
 
-<constraint name="input_id_fk" type="fk-constr" comparison-type="MATCH FULL"
-	 upd-action="NO ACTION" del-action="NO ACTION" ref-table="public.input" table="public.task_run_input">
-	<columns names="input_id" ref-type="src-columns"/>
+<constraint name="release_id_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.release" table="public.release_task_run">
+	<columns names="release_id" ref-type="src-columns"/>
 	<columns names="id" ref-type="dst-columns"/>
 </constraint>
 
-<constraint name="inputs_id_fk" type="fk-constr" comparison-type="MATCH FULL"
-	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.inputs" table="public.task_run_input">
-	<columns names="inputs_id" ref-type="src-columns"/>
-	<columns names="id" ref-type="dst-columns"/>
-</constraint>
-
-<constraint name="application_id_fk" type="fk-constr" comparison-type="MATCH FULL"
-	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.application" table="public.task">
-	<columns names="application_id" ref-type="src-columns"/>
-	<columns names="id" ref-type="dst-columns"/>
-</constraint>
-
-<constraint name="application_id_fk" type="fk-constr" comparison-type="MATCH FULL"
-	 upd-action="NO ACTION" del-action="NO ACTION" ref-table="public.application" table="public.release">
-	<columns names="application_id" ref-type="src-columns"/>
+<constraint name="task_run_id_fk" type="fk-constr" comparison-type="MATCH FULL"
+	 upd-action="NO ACTION" del-action="CASCADE" ref-table="public.task_run" table="public.release_task_run">
+	<columns names="release_id" ref-type="src-columns"/>
 	<columns names="id" ref-type="dst-columns"/>
 </constraint>
 
@@ -391,16 +409,6 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	 dst-table="public.task_run" reference-fk="task_run_id_fk"
 	 src-required="false" dst-required="false"/>
 
-<relationship name="rel_task_run_inputs" type="relfk" layer="0"
-	 src-table="public.task_run"
-	 dst-table="public.inputs" reference-fk="inputs_id_fk"
-	 src-required="false" dst-required="false"/>
-
-<relationship name="rel_task_run_input_inputs" type="relfk" layer="0"
-	 src-table="public.task_run_input"
-	 dst-table="public.inputs" reference-fk="inputs_id_fk"
-	 src-required="false" dst-required="false"/>
-
 <relationship name="rel_task_output_output" type="relfk" layer="0"
 	 src-table="public.task_output"
 	 dst-table="public.output" reference-fk="output_id_fk"
@@ -411,14 +419,29 @@ CAUTION: Do not modify this file unless you know what you are doing.
 	 dst-table="public.output" reference-fk="output_id_fk"
 	 src-required="false" dst-required="false"/>
 
-<relationship name="rel_release_application" type="relfk" layer="0"
-	 src-table="public.release"
-	 dst-table="public.application" reference-fk="application_id_fk"
-	 src-required="false" dst-required="false"/>
-
 <relationship name="rel_task_run_task" type="relfk" layer="0"
 	 src-table="public.task_run"
 	 dst-table="public.task" reference-fk="task_id_fk"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="rel_task_run_task_run_input" type="relfk" layer="0"
+	 src-table="public.task_run"
+	 dst-table="public.task_run_input" reference-fk="total_digest_fk"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="rel_release_vcs" type="relfk" layer="0"
+	 src-table="public.release"
+	 dst-table="public.vcs" reference-fk="vcs_id_fk"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="rel_release_task_run_task_run" type="relfk" layer="0"
+	 src-table="public.release_task_run"
+	 dst-table="public.task_run" reference-fk="task_run_id_fk"
+	 src-required="false" dst-required="false"/>
+
+<relationship name="rel_release_task_run_release" type="relfk" layer="0"
+	 src-table="public.release_task_run"
+	 dst-table="public.release" reference-fk="release_id_fk"
 	 src-required="false" dst-required="false"/>
 
 </dbmodel>
