@@ -120,9 +120,14 @@ support the following variables:
 - `$GITCOMMIT` - the current Git commit ID in the repository
 
 #### Docker Registry Uploads
-Authentication information for output repositories are either read from the
+Authentication information for docker registries are either read from the
 environment variables `BAUR_DOCKER_USERNAME` and `BAUR_DOCKER_PASSWORD` or read
-from a Docker config file.
+from the docker config files
+(<https://docs.docker.com/engine/reference/commandline/cli/#configuration-files>).
+
+Authentication via credentials helpers is not supported.
+
+
 The following files are checked in the order listed:
 - `$DOCKER_CONFIG/config.json` if the `$DOCKER_CONFIG` environment variable is set
 - `$HOME/.docker/config.json`
