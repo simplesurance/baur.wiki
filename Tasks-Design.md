@@ -1,6 +1,7 @@
 # Tasks Design
 
-This document is under construction.
+This document was a draft for the implementation of the Tasks feature.
+During the implementation the design was adapted. The documents does not reflect the final implementation.
 
 ## Problem Description
 
