@@ -1,5 +1,7 @@
 # Tasks Design
 
+**The document is partially outdated. Many things changed during the implementation.**
+
 This document was a draft for the implementation of the Tasks feature.
 During the implementation the design was adapted. The documents does not reflect the final implementation.
 
