@@ -2,39 +2,12 @@
 
 ## Table of Content
 
-<!--ts-->
-   * [Configuration](#configuration)
-      * [Table of Content](#table-of-content)
-      * [Format](#format)
-         * [.baur.toml Repository Configuration File](#baurtoml-repository-configuration-file)
-            * [Include References](#include-references)
-            * [Generation](#generation)
-            * [Top Level](#top-level)
-            * [[Database]](#database)
-            * [[Discover]](#discover)
-      * [.app.toml Application Configuration File](#apptoml-application-configuration-file)
-         * [Generation](#generation-1)
-            * [Top Level](#top-level-1)
-            * [[[Task]]](#task)
-               * [[[Task.Input]]](#taskinput)
-                  * [[[Task.Input.File]]](#taskinputfile)
-                  * [[[Task.Input.GolangSources]]](#taskinputgolangsources)
-               * [[[Task.Output]]](#taskoutput)
-                  * [[[Task.Output.DockerImage]]](#taskoutputdockerimage)
-                  * [[[Task.Output.RegistryUpload]]](#taskoutputregistryupload)
-                  * [[[Task.Output.File]]](#taskoutputfile)
-                  * [[[Task.File.S3Upload]]](#taskfiles3upload)
-                  * [[[Task.File.FileCopy]]](#taskfilefilecopy)
-         * [Include Configuration File](#include-configuration-file)
-            * [Generation](#generation-2)
-            * [[[Input]]](#input)
-            * [[[Output]]](#output)
-            * [[[Task]]](#task-1)
-      * [Variables in Configuration Files](#variables-in-configuration-files)
-
-<!-- Added by: fho, at: Mo 8. Feb 15:38:31 CET 2021 -->
-
-<!--te-->
+* [Format](#format)
+* [.baur.toml Repository Configuration File](#baurtoml-repository-configuration-file)
+* [.app.toml Application Configuration File](#apptoml-application-configuration-file)
+* [Include References](#include-references)
+* [Include Configuration File](#include-configuration-file)
+* [Variables in Configuration Files](#variables-in-configuration-files)
 
 ## Format
 
@@ -42,14 +15,14 @@ baur configuration files are in TOML format.
 General information about the syntax can be found at:
 [https://toml.io](https://toml.io).
 
-### `.baur.toml` Repository Configuration File
-
-#### Include References
+## Include References
 
 Include references are used in `include` fields.
 The format is: `FILEPATH#INCLUDE_ID`. \
 `FILEPATH` must be relative to the repository root. \
 `INCLUDE_ID` is an identifier that is specified in the include section
+
+### `.baur.toml` Repository Configuration File
 
 #### Generation
 
@@ -235,7 +208,7 @@ Defines where the image is uploaded to.
   Absolute path the file is copied to.
   **Required**
 
-### Include Configuration File
+## Include Configuration File
 
 The fields in the include files have the same meaning then their equivalent
 in the application config file.
