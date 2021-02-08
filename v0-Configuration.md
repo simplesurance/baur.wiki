@@ -1,4 +1,4 @@
-# Configuration
+# Version 0.x Configuration
 ## Table of Content
 * [Environment Variables](#Environment-Variables)
 * [app.toml Application Configuration Files](#apptoml-application-configuration-files)
