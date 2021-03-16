@@ -90,6 +90,7 @@ All values in the commented config are examples and **not** the default values.
   in the list is the binary to execute. The following ones are arguments.
   If the first element contains no path separators, it's path is looked up via
   the `$PATH` environment variable. \
+  The command is run in the application directory. \
   **Required** \
   Default: `[]`
 
