@@ -1,4 +1,4 @@
-# Version 1.x Configuration
+# Version 2.x Configuration
 
 ## Table of Content
 
