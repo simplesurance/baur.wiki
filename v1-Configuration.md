@@ -7,7 +7,7 @@
 * [.app.toml Application Configuration File](#apptoml-application-configuration-file)
 * [Include References](#include-references)
 * [Include Configuration File](#include-configuration-file)
-* [Variables in Configuration Files](#variables-in-configuration-files)
+* [Templating in Configuration Files](#templating-in-configuration-files)
 
 ## Format
 
@@ -167,8 +167,9 @@ Output definitions are optional.
 ###### `[[Task.Output.DockerImage]]`
 
 * `idfile` \
-  Application directory relative path to a file containing the docker image ID
-  of the image that is created. (`docker build --iidfile`) \
+  Path of a file, relative to the application directory, containing the docker
+  image ID of the image that is created \
+  (`docker build --iidfile`). \
   **Required**
 
 ###### `[[Task.Output.RegistryUpload]]`
@@ -180,9 +181,9 @@ Defines where the image is uploaded to.
   address is used. \
 
 * `repository` \
-  Image Repository
-
+  Image Repository \
   **Required**
+
 * `tag` \
   Tat that is applied to the image. \
   **Required**
@@ -190,7 +191,7 @@ Defines where the image is uploaded to.
 ###### `[[Task.Output.File]]`
 
 * `path` \
-  Application directory relative path.
+  Application directory relative path. \
   **Required**
 
 ###### `[[Task.File.S3Upload]]`
@@ -206,7 +207,7 @@ Defines where the image is uploaded to.
 ###### `[[Task.File.FileCopy]]`
 
 * `path` \
-  Absolute path the file is copied to.
+  Absolute path the file is copied to. \
   **Required**
 
 ## Include Configuration File
@@ -242,23 +243,37 @@ Task section that can be included in an application config file.
 
 * `include_id` Identifier of the include
 
-## Variables in Configuration Files
+## Templating in Configuration Files
 
-In fields of application and include configuration file the following syntax can
-be used and has a special meaning:
+baur configuration files have limited support for templating. \
+Templating syntax can be used **only** in the values of configuration fields. \
+The Templating engine is based on [Go
+Templates](https://golang.org/pkg/text/template/), everything that is supported
+by it can be used.
 
-* `{{ .root }}` \
+Additionally the following is supported:
+
+### Parameters
+
+* `{{ .Root }}` \
   Is replaced with path to the repository root directory.
 
-* `{{ .appname }}` \
+* `{{ .AppName }}` \
   Is replaced with the name of the application.
 
-* `{{ .uuid }}` \
-  Is replaced a generated UUID.
+### Functions
 
-* `{{ .gitcommit }}` \
-  Is replaced with the Git commit ID of the `HEAD` reference.
+* `{{ gitCommit }}` \
+  Arguments: none \
+  Returns the Git commit ID of the `HEAD` reference in the bau repository.
 
-* `{{ env VARNAME }}` \
-  Is replaced with the value of the environment variable `VARNAME`. If the
-  variable is not defined baur will fail.
+* `{{ env }}` \
+  Arguments: string, environment variable name \
+  Returns the value of an environment variable.
+  If the variable is not defined baur will fail. \
+  **Example:** Get the value of the environment variable `$TERM`: `{{ env "TERM" }}`
+
+* `{{ uuid }}` \
+  Arguments: none \
+  Generates and returns a UUID.
+
