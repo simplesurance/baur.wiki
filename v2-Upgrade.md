@@ -4,7 +4,7 @@
 
 - Install baur 2.0
 - Run `baur upgrade configs` to convert your configuration files to the new
-  syntax
+  format
 - Migrating the baur database from version 0.x is not supported.
   It is recommended to start with a new database from scratch. \
   After you created a new PostgreSQL database:
