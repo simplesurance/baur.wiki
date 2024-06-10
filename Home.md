@@ -8,10 +8,10 @@
 
 ## Documentation
 
-* [Version 3.x](https://github.com/simplesurance/baur/wiki/v4-Documentation)
-* [Version 3.x](https://github.com/simplesurance/baur/wiki/v3-Documentation)
-* [Version 2.x](https://github.com/simplesurance/baur/wiki/v2-Configuration)
-* [Version 0.x](https://github.com/simplesurance/baur/wiki/v0-Configuration)
+* [Version 4.x.x](https://github.com/simplesurance/baur/wiki/v4-Documentation)
+* [Version 3.x.x](https://github.com/simplesurance/baur/wiki/v3-Documentation)
+* [Version 2.x.x](https://github.com/simplesurance/baur/wiki/v2-Configuration)
+* [Version 0.x.x](https://github.com/simplesurance/baur/wiki/v0-Configuration)
 
 ## Misc
 
