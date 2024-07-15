@@ -1,4 +1,4 @@
-# Upgrading baur from Version 4 to 5
+# Upgrading baur from Version 3 to 4
 
 ## Instructions
 
