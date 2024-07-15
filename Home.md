@@ -2,6 +2,7 @@
 
 ## Upgrade Guide
 
+* [Version 4.x.x to 5.x.x](https://github.com/simplesurance/baur/wiki/v5-Upgrade)
 * [Version 3.x.x to 4.x.x](https://github.com/simplesurance/baur/wiki/v4-Upgrade)
 * [Version 2.x.x to 3.x.x](https://github.com/simplesurance/baur/wiki/v3-Upgrade)
 
