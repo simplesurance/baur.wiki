@@ -8,7 +8,7 @@
 
 ## Documentation
 
-* [Version 4.x.x](https://github.com/simplesurance/baur/wiki/v4-Documentation)
+* [Version 5.x.x](https://github.com/simplesurance/baur/wiki/v5-Documentation)
 * [Version 3.x.x](https://github.com/simplesurance/baur/wiki/v3-Documentation)
 
 ## Misc
