@@ -1,7 +1,5 @@
 # Baur Version 5 Documentation
 
-Work in Progress
-
 ## Configuration File Reference
 
 baur configuration files are in TOML format. \
